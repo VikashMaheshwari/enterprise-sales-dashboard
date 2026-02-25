@@ -1,0 +1,132 @@
+{
+  "audit_timestamp": "2026-02-25T00:07:19.801693",
+  "total_records": 5500,
+  "total_columns": 22,
+  "issues_found": [
+    {
+      "type": "missing_values",
+      "column": "Region",
+      "count": 66,
+      "percentage": 1.2
+    },
+    {
+      "type": "missing_values",
+      "column": "Unit_Price",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Gross_Revenue",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Discount_Amount",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Net_Revenue",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "COGS",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Profit",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Profit_Margin",
+      "count": 107,
+      "percentage": 1.95
+    },
+    {
+      "type": "missing_values",
+      "column": "Days_to_Close",
+      "count": 1679,
+      "percentage": 30.53
+    }
+  ],
+  "issues_resolved": [
+    {
+      "action": "filled_missing_regions",
+      "method": "mode imputation (West)",
+      "count": 66
+    },
+    {
+      "action": "filled_missing_unit_prices",
+      "method": "median imputation by product line",
+      "count": 107
+    },
+    {
+      "action": "recalculated_derived_fields",
+      "fields": [
+        "Gross_Revenue",
+        "Discount_Amount",
+        "Net_Revenue",
+        "COGS",
+        "Profit"
+      ],
+      "count": 107
+    },
+    {
+      "action": "filled_missing_days_to_close",
+      "method": "median imputation by deal stage",
+      "count": 1679
+    }
+  ],
+  "validations": [
+    {
+      "rule": "Net_Revenue = Gross_Revenue - Discount_Amount",
+      "passed": true
+    },
+    {
+      "rule": "Profit = Net_Revenue - COGS",
+      "passed": true
+    },
+    {
+      "rule": "Discount_Pct between 0 and 1",
+      "passed": true
+    },
+    {
+      "rule": "Quantity > 0",
+      "passed": true
+    },
+    {
+      "rule": "Order_Date within 2022-2024",
+      "passed": true
+    },
+    {
+      "rule": "No nulls in critical fields",
+      "passed": true
+    }
+  ],
+  "summary_statistics": {
+    "total_records_cleaned": 5500,
+    "date_range": "2022-01-01 to 2024-12-30",
+    "total_gross_revenue": 86645623.2,
+    "total_net_revenue": 83523816.29,
+    "total_profit": 36303571.49,
+    "avg_deal_size": 15100.75,
+    "win_rate": 44.42,
+    "avg_days_to_close": 63.8,
+    "top_region_by_revenue": "West",
+    "top_product_by_revenue": "Access Control Systems",
+    "records_by_year": {
+      "2022": 1854,
+      "2023": 1830,
+      "2024": 1816
+    }
+  }
+}
